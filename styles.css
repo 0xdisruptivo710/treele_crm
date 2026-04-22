@@ -1904,7 +1904,7 @@ p { max-width: 66ch; }
 }
 .invest__after-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 16px;
 }
 .invest__after-card {
@@ -1970,58 +1970,124 @@ p { max-width: 66ch; }
   font-size: 10.5px;
   letter-spacing: .14em;
 }
+/* Card recorrente: 2 colunas internas (conteúdo principal + âncora) */
+.invest__after-card--wide { width: 100%; }
+.invest__after-card--primary.invest__after-card--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  padding: 26px;
+}
+.invest__after-card-main {
+  display: flex; flex-direction: column; gap: 14px;
+  min-width: 0;
+}
+
 .invest__after-list {
   list-style: none;
   display: flex; flex-direction: column;
-  gap: 8px;
-  margin-top: 4px;
-  padding-top: 14px;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 16px;
   border-top: 1px dashed rgba(212, 164, 92, .25);
 }
 .invest__after-list li {
   display: grid;
-  grid-template-columns: 16px 1fr;
-  gap: 10px;
-  font-size: 12.5px;
+  grid-template-columns: 18px 1fr;
+  align-items: start;
+  gap: 12px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--paper-muted);
 }
-.invest__after-list li span {
+.invest__after-list li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px; height: 18px;
+  border-radius: 999px;
+  background: rgba(212, 164, 92, .14);
   color: var(--brass);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 11px;
   font-weight: 600;
+  line-height: 1;
+  margin-top: 1px;
 }
-.invest__after-list li strong {
-  color: var(--paper);
-  font-weight: 600;
-}
-.invest__after-anchor {
-  margin-top: 4px;
-  padding: 14px 16px;
-  border: 1px solid rgba(212, 164, 92, .25);
-  border-radius: var(--r-sm);
-  background: rgba(8, 9, 11, .35);
-  display: flex; flex-direction: column; gap: 8px;
-}
-.invest__after-anchor .mono {
-  color: var(--brass);
-  font-size: 10px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-}
-.invest__after-anchor p {
-  font-size: 12.5px;
-  color: var(--paper-muted);
-  line-height: 1.6;
-}
-.invest__after-anchor p strong {
+.invest__after-list li p { margin: 0; color: var(--paper-muted); font-size: 13px; line-height: 1.55; }
+.invest__after-list li p strong {
+  display: block;
+  margin-bottom: 2px;
   color: var(--paper);
   font-weight: 600;
 }
 
-@media (max-width: 700px) {
-  .invest__after-grid { grid-template-columns: 1fr; }
+/* Âncora de mercado — coluna direita */
+.invest__after-anchor {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid rgba(212, 164, 92, .3);
+  border-radius: var(--r-sm);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(212, 164, 92, .1), transparent 60%),
+    rgba(8, 9, 11, .45);
+  display: flex; flex-direction: column; gap: 14px;
+  justify-content: center;
+}
+.invest__after-anchor > .mono {
+  color: var(--brass);
+  font-size: 10px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.invest__after-anchor-calc {
+  display: flex; flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 14px 0;
+  border-top: 1px dashed rgba(212, 164, 92, .2);
+  border-bottom: 1px dashed rgba(212, 164, 92, .2);
+}
+.invest__after-anchor-calc .mono {
+  color: var(--paper);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: rgba(243, 237, 225, .03);
+}
+.invest__after-anchor-x,
+.invest__after-anchor-eq {
+  color: var(--brass);
+  font-family: var(--f-mono);
+  font-size: 14px;
+  font-weight: 400;
+}
+.invest__after-anchor-calc strong {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--brass);
+  font-variation-settings: "opsz" 48, "SOFT" 40;
+  letter-spacing: -.01em;
+}
+.invest__after-anchor p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--paper-muted);
+  line-height: 1.6;
+}
+.invest__after-anchor p strong { color: var(--paper); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .invest__after-card--primary.invest__after-card--wide {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px;
+  }
 }
 
 @media (max-width: 900px) {
