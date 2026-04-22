@@ -1833,6 +1833,43 @@ p { max-width: 66ch; }
   color: var(--paper-muted);
   line-height: 1.55;
 }
+.invest__term-list {
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+}
+.invest__term-list li {
+  font-size: 12.5px;
+  color: var(--paper-muted);
+  line-height: 1.5;
+  display: flex; flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.invest__term-list li .mono {
+  color: var(--brass);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid rgba(212, 164, 92, .3);
+  border-radius: 3px;
+  background: rgba(212, 164, 92, .06);
+}
+.invest__term-list li strong {
+  font-family: var(--f-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--paper);
+  letter-spacing: 0;
+}
+.invest__term-aux {
+  color: var(--paper-dim);
+  font-size: 11.5px;
+}
 
 /* Pós implementação */
 .invest__after {
@@ -1932,6 +1969,55 @@ p { max-width: 66ch; }
   color: var(--paper-dim);
   font-size: 10.5px;
   letter-spacing: .14em;
+}
+.invest__after-list {
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(212, 164, 92, .25);
+}
+.invest__after-list li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--paper-muted);
+}
+.invest__after-list li span {
+  color: var(--brass);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.invest__after-list li strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+.invest__after-anchor {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border: 1px solid rgba(212, 164, 92, .25);
+  border-radius: var(--r-sm);
+  background: rgba(8, 9, 11, .35);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.invest__after-anchor .mono {
+  color: var(--brass);
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.invest__after-anchor p {
+  font-size: 12.5px;
+  color: var(--paper-muted);
+  line-height: 1.6;
+}
+.invest__after-anchor p strong {
+  color: var(--paper);
+  font-weight: 600;
 }
 
 @media (max-width: 700px) {
